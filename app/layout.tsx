@@ -1,55 +1,48 @@
-import type { Metadata, Viewport } from "next";
-import { DM_Sans, Manrope } from "next/font/google";
+import type { Metadata } from "next";
+import { Inter } from "next/font/google";
 import "./globals.css";
 
-const SITE_URL = "https://motomototo.com.tr";
-const SITE_NAME = "Motomototo";
-const DESCRIPTION =
-  "Motomototo'da satılık otomobil, SUV ve ticari araç ilanlarını keşfedin, karşılaştırın ve satıcılarla güvenle iletişime geçin.";
-
-// Türkçe karakterler (ğ, ş, ı, İ) için latin-ext şart.
-// Fontlar derleme sırasında indirilip kendi domaininizden sunulur: ek istek ve render engeli yok.
-const body = DM_Sans({
-  subsets: ["latin", "latin-ext"],
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
   display: "swap",
-  variable: "--font-body",
-});
-const display = Manrope({
-  subsets: ["latin", "latin-ext"],
-  display: "swap",
-  variable: "--font-display",
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
   title: {
     default: "Motomototo | Güvenilir Araç İlanları Platformu",
     template: "%s | Motomototo",
   },
-  description: DESCRIPTION,
-  applicationName: SITE_NAME,
+  description:
+    "Motomototo'da satılık otomobil, SUV ve ticari araç ilanlarını keşfedin, karşılaştırın ve satıcılarla güvenle iletişime geçin.",
   keywords: [
     "satılık araç",
     "araç ilanları",
     "otomobil ilanları",
-    "sıfır ve ikinci el araç",
     "SUV ilanları",
-    "ticari araç ilanları",
+    "ticari araç",
     "Motomototo",
   ],
-  alternates: { canonical: "/" },
+  authors: [{ name: "Motomototo" }],
+  creator: "Motomototo",
+  metadataBase: new URL("https://motomototo.com.tr"),
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     type: "website",
     locale: "tr_TR",
-    url: SITE_URL,
-    siteName: SITE_NAME,
+    url: "https://motomototo.com.tr",
+    siteName: "Motomototo",
     title: "Motomototo | Güvenilir Araç İlanları Platformu",
-    description: DESCRIPTION,
+    description:
+      "Motomototo'da satılık otomobil, SUV ve ticari araç ilanlarını keşfedin, karşılaştırın ve satıcılarla güvenle iletişime geçin.",
   },
   twitter: {
     card: "summary_large_image",
     title: "Motomototo | Güvenilir Araç İlanları Platformu",
-    description: DESCRIPTION,
+    description:
+      "Motomototo'da satılık otomobil, SUV ve ticari araç ilanlarını keşfedin, karşılaştırın ve satıcılarla güvenle iletişime geçin.",
   },
   robots: {
     index: true,
@@ -61,56 +54,35 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
-  formatDetection: { telephone: false, email: false, address: false },
-};
-
-export const viewport: Viewport = {
-  width: "device-width",
-  initialScale: 1,
-  themeColor: "#ffffff",
-  colorScheme: "light",
-};
-
-// Yapılandırılmış veri: Google'a kurumsal kimliği tanıtır.
-// Telefon/adres/sosyal medya eklemek için sameAs ve contactPoint alanlarını doldurun.
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": `${SITE_URL}/#organization`,
-      name: SITE_NAME,
-      url: SITE_URL,
-      description: DESCRIPTION,
-      areaServed: { "@type": "Country", name: "Türkiye" },
-      // logo: `${SITE_URL}/logo.png`,
-      // sameAs: ["https://www.instagram.com/...", "https://www.linkedin.com/company/..."],
-    },
-    {
-      "@type": "WebSite",
-      "@id": `${SITE_URL}/#website`,
-      url: SITE_URL,
-      name: SITE_NAME,
-      inLanguage: "tr-TR",
-      publisher: { "@id": `${SITE_URL}/#organization` },
-    },
-  ],
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{ children: React.ReactNode }>) {
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  const organizationSchema = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://motomototo.com.tr/#organization",
+    name: "Motomototo",
+    url: "https://motomototo.com.tr",
+    logo: "https://motomototo.com.tr/logo.png",
+    description: "Türkiye'nin güvenilir araç ilan platformu",
+    sameAs: [],
+  };
+
   return (
-    <html lang="tr" className={`${body.variable} ${display.variable}`}>
-      <body>
-        {children}
+    <html lang="tr" className={inter.variable}>
+      <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+            __html: JSON.stringify(organizationSchema),
           }}
         />
-      </body>
+      </head>
+      <body className="min-h-screen font-sans antialiased">{children}</body>
     </html>
   );
 }

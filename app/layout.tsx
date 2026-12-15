@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { DM_Sans, Manrope } from "next/font/google";
 import "./globals.css";
 
 const SITE_URL = "https://motomototo.com.tr";
@@ -7,11 +7,17 @@ const SITE_NAME = "Motomototo";
 const DESCRIPTION =
   "Motomototo'da satılık otomobil, SUV ve ticari araç ilanlarını keşfedin, karşılaştırın ve satıcılarla güvenle iletişime geçin.";
 
-// Türkçe karakterler (ğ, ş, ı, İ) için latin-ext şart. Font kendi domaininizden sunulur, ek istek yok.
-const inter = Inter({
+// Türkçe karakterler (ğ, ş, ı, İ) için latin-ext şart.
+// Fontlar derleme sırasında indirilip kendi domaininizden sunulur: ek istek ve render engeli yok.
+const body = DM_Sans({
   subsets: ["latin", "latin-ext"],
   display: "swap",
-  variable: "--font-sans",
+  variable: "--font-body",
+});
+const display = Manrope({
+  subsets: ["latin", "latin-ext"],
+  display: "swap",
+  variable: "--font-display",
 });
 
 export const metadata: Metadata = {
@@ -95,7 +101,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="tr" className={inter.variable}>
+    <html lang="tr" className={`${body.variable} ${display.variable}`}>
       <body>
         {children}
         <script
